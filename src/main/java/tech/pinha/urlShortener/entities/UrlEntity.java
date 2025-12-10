@@ -1,46 +1,52 @@
 package tech.pinha.urlShortener.entities;
-
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
-@Document(collection = "urls")
+@Entity
+@Table(name = "tb_url")
 public class UrlEntity {
 
     @Id
-    private String id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
 
-    private String fullUrl;
-
-    @Indexed(expireAfter = "1m")
+    private String originalUrl;
+    private String shortUrl;
     private LocalDateTime expiresAt;
 
     public UrlEntity() {
 
     }
 
-    public UrlEntity(String id, String fullUrl, LocalDateTime expiresAt) {
-        this.id = id;
-        this.fullUrl = fullUrl;
+    public UrlEntity(String originalUrl, String shortUrl, LocalDateTime expiresAt) {
+        this.originalUrl = originalUrl;
+        this.shortUrl = shortUrl;
         this.expiresAt = expiresAt;
     }
 
-    public String getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(int id) {
         this.id = id;
     }
 
-    public String getFullUrl() {
-        return fullUrl;
+    public String getOriginalUrl() {
+        return originalUrl;
     }
 
-    public void setFullUrl(String fullUrl) {
-        this.fullUrl = fullUrl;
+    public void setOriginalUrl(String originalUrl) {
+        this.originalUrl = originalUrl;
+    }
+
+    public String getShortUrl() {
+        return shortUrl;
+    }
+
+    public void setShortUrl(String shortUrl) {
+        this.shortUrl = shortUrl;
     }
 
     public LocalDateTime getExpiresAt() {
