@@ -1,4 +1,6 @@
 package tech.pinha.urlShortener.dto;
 
-public record UrlShortenerRequest() {
+public record UrlShortenerRequest(
+        String url
+) {
 }
