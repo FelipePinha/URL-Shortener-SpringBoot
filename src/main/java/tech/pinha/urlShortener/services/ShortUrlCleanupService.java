@@ -14,7 +14,7 @@ public class ShortUrlCleanupService {
     @Autowired
     private UrlRepository urlRepository;
 
-    @Scheduled(fixedRate = 60000)
+    @Scheduled(fixedRate = 300000)
     @Transactional
     public void cleanExpired() {
         urlRepository.deleteAllByExpiresAtBefore(LocalDateTime.now());
