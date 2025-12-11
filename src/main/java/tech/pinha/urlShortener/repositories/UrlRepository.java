@@ -13,4 +13,6 @@ public interface UrlRepository extends JpaRepository<UrlEntity, String> {
     void deleteAllByExpiresAtBefore(LocalDateTime dateTime);
 
     boolean existsByShortUrl(String shortUrl);
+
+    UrlEntity findByShortUrl(String shortUrl);
 }
