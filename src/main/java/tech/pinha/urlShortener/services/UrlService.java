@@ -23,7 +23,7 @@ public class UrlService {
             shortUrl = RandomStringUtils.randomAlphanumeric(5, 10);
         } while(urlRepository.existsByShortUrl(shortUrl));
 
-        urlRepository.save(new UrlEntity(request.url(), shortUrl, LocalDateTime.now().plusHours(1)));
+        urlRepository.save(new UrlEntity(request.url(), shortUrl, LocalDateTime.now().plusMinutes(1)));
 
         return servletRequest.getRequestURL().toString().replace("shorten-url", shortUrl);
     }
