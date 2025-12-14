@@ -13,7 +13,7 @@ Links expirados são limpos automaticamente do banco de dados.
 
 2.  **Clone o repositório**:
     ```bash
-    git clone <url-do-repositorio>
+    git clone https://github.com/FelipePinha/URL-Shortener-SpringBoot.git
     cd urlShortener
     ```
 
@@ -24,10 +24,7 @@ Links expirados são limpos automaticamente do banco de dados.
     ```
 
 4.  **Execute a aplicação**:
-    Na raiz do projeto, execute a aplicação usando o Maven:
-    ```bash
-    mvn spring-boot:run
-    ```
+    
     A aplicação estará disponível em `http://localhost:8080`.
 
 ## Rotas da API
