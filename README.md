@@ -14,7 +14,6 @@ Links expirados são limpos automaticamente do banco de dados.
 2.  **Clone o repositório**:
     ```bash
     git clone https://github.com/FelipePinha/URL-Shortener-SpringBoot.git
-    cd urlShortener
     ```
 
 3.  **Inicie o banco de dados com o Docker**:
